@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Fosse-Pit Card</title>
+  <rect width="128" height="128" rx="28" fill="#5b3d1e"/>
+  <!-- Manure -->
+  <path d="M34 72 Q44 66 54 72 T74 72 T94 72 V102 H34 Z" fill="#c08a4e"/>
+  <!-- Ground, walls and floor -->
+  <path d="M14 42 H31 V105 H97 V42 H114" fill="none" stroke="#f3e7da" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Sensor and its beam -->
+  <rect x="56" y="26" width="16" height="9" rx="2.5" fill="#4fc3f7"/>
+  <path d="M64 41 V66" stroke="#4fc3f7" stroke-width="3" stroke-dasharray="5 5"/>
+</svg>

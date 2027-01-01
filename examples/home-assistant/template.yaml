@@ -1,0 +1,23 @@
+# Manure height as a sensor, for automations. The card doesn't need it: it reads the distance sensor itself.
+# La hauteur du lisier comme capteur, pour les automatisations. La carte n'en a pas besoin.
+#
+# A state is always text: compare it as a number, or '500' != 500 is true and the error values get through.
+# Un état est toujours du texte : comparez-le comme un nombre, sinon '500' != 500 est vrai et les erreurs passent.
+#
+# While the sensor reports an error value, this one is unavailable, which keeps it out of the history graphs
+# and the statistics. / Pendant une valeur d'erreur, ce capteur est indisponible : rien ne fausse l'historique.
+
+template:
+  - sensor:
+      - name: "Pit manure height"
+        unique_id: pit_manure_height
+        # HRXL-MaxSonar: 500 = too close, 9999 = nothing in range / trop proche, rien à portée
+        availability: "{{ states('sensor.pit_distance') | float(9999) not in [500, 9999] }}"
+        state: >
+          {% set pit_depth = 16.0 * 304.8 %}
+          {% set sensor_offset = 41.5 + 3.0 %}
+          {{ (pit_depth - sensor_offset - states('sensor.pit_distance') | float) | round(0) }}
+        device_class: distance
+        state_class: measurement
+        unit_of_measurement: mm
+        icon: mdi:waves-arrow-up
